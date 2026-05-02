@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flutter Developer Roadmap — Zero to Job-Ready</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f1e8;
+    --paper2: #ede8db;
+    --accent: #e84b2f;
+    --gold: #c9992a;
+    --teal: #1a7a6e;
+    --blue: #2348a8;
+    --muted: #6b6355;
+    --border: #d4cfc4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.12;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 17px;
+    color: #c2bfb8;
+    max-width: 580px;
+    font-weight: 300;
+  }
+  .hero-meta {
+    margin-top: 28px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 6px 16px;
+    border-radius: 2px;
+    font-size: 13px;
+    color: #d0cdc6;
+  }
+  .hero-pill strong { color: #fff; }
+
+  /* ---- GLOBAL OVERFLOW FIX ---- */
+  html, body { overflow-x: hidden; max-width: 100%; }
+
+  /* ---- LAYOUT ---- */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---- PHASE NAV — STICKY ---- */
+  .phase-nav {
+    background: var(--ink);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    border-bottom: 1px solid #222;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .phase-nav::-webkit-scrollbar { display: none; }
+  .phase-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #888;
+    background: none;
+    border: none;
+    padding: 14px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .phase-btn:hover { color: #ccc; }
+  .phase-btn.active { color: #fff; border-bottom-color: var(--accent); }
+
+  /* ---- PHASE SECTIONS ---- */
+  .phase { display: none; }
+  .phase.active { display: block; }
+
+  .phase-header {
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+  }
+  .phase-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 80px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--border);
+    margin-bottom: -8px;
+  }
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .phase-title span { color: var(--accent); }
+  .phase-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 600px;
+    font-weight: 300;
+  }
+  .phase-timeline {
+    display: inline-block;
+    margin-top: 14px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+  }
+
+  /* ---- TOOL CARDS ---- */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .tool-card {
+    background: var(--paper2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    position: relative;
+  }
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    border-radius: 4px 0 0 4px;
+  }
+  .tool-card.free::before { background: var(--teal); }
+  .tool-card.paid::before { background: var(--gold); }
+  .tool-card.os::before { background: var(--blue); }
+
+  .tool-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tool-badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .badge-free { background: #d4ede9; color: var(--teal); }
+  .badge-paid { background: #f5e9cc; color: #8a6200; }
+  .badge-os { background: #d6dcf0; color: var(--blue); }
+
+  .tool-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .tool-link:hover { border-bottom-color: var(--blue); }
+
+  /* ---- STEP BLOCKS ---- */
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .steps { margin-bottom: 40px; }
+  .step {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    margin-top: 2px;
+  }
+  .step-num.accent { background: var(--accent); }
+  .step-num.teal { background: var(--teal); }
+  .step-num.gold { background: var(--gold); }
+
+  .step-body h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .step-body p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+
+  /* ---- CODE BLOCKS ---- */
+  .code-block {
+    background: #1a1a1a;
+    color: #e8e4da;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin: 10px 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    line-height: 1.6;
+    border-left: 3px solid var(--accent);
+    max-width: 100%;
+    word-break: break-word;
+    white-space: pre-wrap;
+  }
+  .code-block .comment { color: #6b6355; }
+  .code-block .cmd { color: #7ec8a4; }
+  .code-block .highlight { color: var(--gold); }
+
+  /* ---- CALLOUTS ---- */
+  .callout {
+    padding: 16px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin: 16px 0;
+    line-height: 1.6;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .callout.tip { background: #d4ede9; color: #0a4a3f; }
+  .callout.warn { background: #fdebd6; color: #7a3a00; }
+  .callout.note { background: #d6dcf0; color: #1a2d7a; }
+
+  /* ---- CURRICULUM TABLE ---- */
+  .curriculum {
+    margin-bottom: 40px;
+  }
+  .week-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 120px;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    font-size: 14px;
+  }
+  .week-row:first-child { border-top: 1px solid var(--border); }
+  .week-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .week-topic { color: var(--ink); line-height: 1.5; }
+  .week-topic strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .week-topic span { font-size: 12px; color: var(--muted); }
+  .week-outcome {
+    font-size: 12px;
+    background: var(--paper2);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 2px;
+    color: var(--teal);
+    text-align: center;
+    font-weight: 500;
+  }
+
+  /* ---- PROJECT CARDS ---- */
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .project-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .project-level {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+  .lvl-1 { background: var(--teal); color: #fff; }
+  .lvl-2 { background: var(--gold); color: #fff; }
+  .lvl-3 { background: var(--accent); color: #fff; }
+
+  .project-body {
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .project-body strong { color: var(--ink); display: block; margin-bottom: 4px; }
+  .project-skills {
+    margin-top: 10px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .skill-tag {
+    font-size: 11px;
+    background: var(--paper2);
+    border: 1px solid var(--border);
+    padding: 2px 10px;
+    border-radius: 2px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ---- RESOURCE LIST ---- */
+  .resource-list { margin-bottom: 32px; }
+  .resource-item {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    align-items: flex-start;
+  }
+  .resource-type {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-top: 1px;
+    min-width: 50px;
+    text-align: center;
+  }
+  .r-video { background: #fde9e9; color: #a02020; }
+  .r-course { background: #d6dcf0; color: var(--blue); }
+  .r-docs { background: #d4ede9; color: var(--teal); }
+  .r-book { background: #f5e9cc; color: #8a6200; }
+
+  .resource-info a {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .resource-info a:hover { border-color: var(--ink); }
+  .resource-info p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ---- CHECKLIST ---- */
+  .checklist { list-style: none; margin-bottom: 24px; }
+  .checklist li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .checklist li::before {
+    content: '☐';
+    font-size: 16px;
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+
+  /* ---- MILESTONE ---- */
+  .milestone {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 32px;
+    border-radius: 4px;
+    margin: 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .milestone::after {
+    content: '✓';
+    position: absolute;
+    right: 24px; top: 16px;
+    font-size: 80px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    font-family: 'Syne', sans-serif;
+  }
+  .milestone h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--gold);
+  }
+  .milestone p { font-size: 14px; color: #c0bdb5; line-height: 1.6; }
+
+  /* ---- BOTTOM PADDING ---- */
+  .page-end { padding: 60px 0; text-align: center; color: var(--muted); font-size: 13px; }
+  .page-end span { color: var(--accent); font-weight: 500; }
+
+  /* ---- MOBILE RESPONSIVE ---- */
+  @media (max-width: 640px) {
+    .hero { padding: 36px 20px 32px; }
+    .hero h1 { font-size: 28px; }
+    .hero p { font-size: 15px; }
+    .hero-meta { gap: 8px; }
+    .hero-pill { font-size: 12px; padding: 5px 12px; }
+
+    .container { padding: 0 16px; }
+
+    .phase-btn { padding: 12px 14px; font-size: 11px; }
+
+    .phase-header { padding: 28px 0 20px; }
+    .phase-num { font-size: 52px; }
+
+    .tools-grid { grid-template-columns: 1fr; }
+
+    .step { gap: 12px; }
+    .step-num { width: 30px; height: 30px; font-size: 12px; flex-shrink: 0; }
+    .step-body h3 { font-size: 15px; }
+
+    .code-block { font-size: 12px; padding: 12px 14px; }
+
+    .week-row {
+      grid-template-columns: 60px 1fr;
+      gap: 10px;
+    }
+    .week-outcome { display: none; }
+
+    .project-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+    .metric-row { flex-direction: column; }
+
+    .milestone { padding: 20px; }
+    .milestone h3 { font-size: 16px; }
+
+    table { font-size: 12px; }
+    table th, table td { padding: 8px 10px !important; }
+
+    .hero-meta { flex-direction: column; }
+
+    .callout { flex-direction: column; gap: 6px; }
+    .callout-icon { margin-top: 0; }
+
+    .resource-item { flex-direction: column; gap: 6px; }
+    .resource-type { align-self: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-tag">Flutter Roadmap · Zero to Job-Ready</div>
+    <h1>Your step-by-step<br>guide to building<br><span>mobile apps</span></h1>
+    <p>Written in simple words. Every step explained. From zero to job-ready Flutter developer.</p>
+    <div class="hero-meta">
+      <div class="hero-pill"><strong>Timeline:</strong> 12–18 months</div>
+      <div class="hero-pill"><strong>Stack:</strong> Flutter + Dart + Firebase</div>
+      <div class="hero-pill"><strong>Goal:</strong> High-paying Flutter developer job</div>
+      <div class="hero-pill"><strong>Platform:</strong> Windows or Mac both work</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE NAV -->
+<nav class="phase-nav">
+  <div class="container" style="display:flex; gap:0; padding:0 24px;">
+    <button class="phase-btn active" onclick="showPhase(0)">0 · Setup</button>
+    <button class="phase-btn" onclick="showPhase(1)">1 · Foundation</button>
+    <button class="phase-btn" onclick="showPhase(2)">2 · Flutter Basics</button>
+    <button class="phase-btn" onclick="showPhase(3)">3 · Real Apps</button>
+    <button class="phase-btn" onclick="showPhase(4)">4 · Go Pro</button>
+    <button class="phase-btn" onclick="showPhase(5)">5 · Get Hired</button>
+  </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- PHASE 0: SETUP -->
+<!-- ============================================================ -->
+<div class="phase active" id="phase-0">
+<div class="container">
+  <div class="phase-header">
+    <div class="phase-num">00</div>
+    <h2 class="phase-title">Download, Install &amp; <span>Set Everything Up</span></h2>
+    <p class="phase-desc">Before you write a single line of code, your computer needs the right tools. Think of this like setting up a kitchen before you cook — you need pots, pans, and ingredients first.</p>
+    <span class="phase-timeline">Do this in Week 1 · Takes 1–2 days</span>
+  </div>
+
+  <div class="section-label">What you need to download</div>
+  <div class="tools-grid">
+
+    <div class="tool-card free">
+      <div class="tool-name">Flutter SDK <span class="tool-badge badge-free">Free</span></div>
+      <div class="tool-desc">The main thing you need. This is the toolkit that lets you build apps. "SDK" just means "Software Development Kit" — a big bundle of tools in one download.</div>
+      <a class="tool-link" href="https://flutter.dev/docs/get-started/install" target="_blank">flutter.dev/docs/get-started/install ↗</a>
+    </div>
+
+    <div class="tool-card free">
+      <div class="tool-name">VS Code <span class="tool-badge badge-free">Free</span></div>
+      <div class="tool-desc">Your coding workspace. This is where you will write all your code. It looks like a text editor but it's much smarter — it helps you catch mistakes and suggests code as you type.</div>
+      <a class="tool-link" href="https://code.visualstudio.com" target="_blank">code.visualstudio.com ↗</a>
+    </div>
+
+    <div class="tool-card free">
+      <div class="tool-name">Android Studio <span class="tool-badge badge-free">Free</span></div>
+      <div class="tool-desc">You need this to run your app on a fake Android phone on your computer (called an "emulator"). You do not need to code inside it — just install it.</div>
+      <a class="tool-link" href="https://developer.android.com/studio" target="_blank">developer.android.com/studio ↗</a>
+    </div>
+
+    <div class="tool-card free">
+      <div class="tool-name">Git <span class="tool-badge badge-free">Free</span></div>
+      <div class="tool-desc">Git is like a "save history" for your code. Every change you make can be saved and undone. It also lets you share your work with employers online.</div>
+      <a class="tool-link" href="https://git-scm.com/downloads" target="_blank">git-scm.com/downloads ↗</a>
+    </div>
+
+    <div class="tool-card free">
+      <div class="tool-name">GitHub Account <span class="tool-badge badge-free">Free</span></div>
+      <div class="tool-desc">GitHub is like Google Drive but for code. You upload your projects here. Employers worldwide will ask for your GitHub link when you apply for a job.</div>
+      <a class="tool-link" href="https://github.com" target="_blank">github.com ↗</a>
+    </div>
+
+    <div class="tool-card free">
+      <div class="tool-name">Firebase Account <span class="tool-badge badge-free">Free tier</span></div>
+      <div class="tool-desc">Firebase is your app's "back-office" — it stores user data, handles login, and keeps your app's information safe in the cloud. Made by Google, works great with Flutter.</div>
+      <a class="tool-link" href="https://firebase.google.com" target="_blank">firebase.google.com ↗</a>
+    </div>
+
+    <div class="tool-card os">
+      <div class="tool-name">Xcode <span class="tool-badge badge-os">Mac Only</span></div>
+      <div class="tool-desc">Only needed if you have a Mac. Xcode lets you run your app on a fake iPhone on your Mac. If you have Windows, skip this — you can still build iOS apps later using a cloud service.</div>
+      <a class="tool-link" href="https://apps.apple.com/us/app/xcode/id497799835" target="_blank">Mac App Store → Xcode ↗</a>
+    </div>
+
+    <div class="tool-card free">
+      <div class="tool-name">DartPad <span class="tool-badge badge-free">No install</span></div>
+      <div class="tool-desc">A website where you can practice Dart code instantly without installing anything. Great for your first week when you're just learning the language. Use it in your browser.</div>
+      <a class="tool-link" href="https://dartpad.dev" target="_blank">dartpad.dev ↗</a>
+    </div>
+
+  </div>
+
+  <!-- INSTALL STEPS - WINDOWS -->
+  <div class="section-label">Step-by-step installation — Windows</div>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num accent">1</div>
+      <div class="step-body">
+        <h3>Install VS Code first</h3>
+        <p>Go to <strong>code.visualstudio.com</strong>. Click the big blue "Download for Windows" button. A file called something like <em>VSCodeSetup.exe</em> will download. Double-click it, click "Next" through every screen, and click "Install". When it finishes, open VS Code. You should see a dark-themed screen with a welcome tab.</p>
+        <div class="callout tip"><span class="callout-icon">💡</span>During install, check the boxes that say "Add to PATH" and "Add Open with Code to context menu". These make your life easier later.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">2</div>
+      <div class="step-body">
+        <h3>Install Git</h3>
+        <p>Go to <strong>git-scm.com/downloads</strong>. Click "Download for Windows". Run the installer. Every time it asks a question, just leave the default answer and click Next. At the end, click Install. To check it worked, open Command Prompt (search "cmd" in Windows) and type:</p>
+        <div class="code-block"><span class="cmd">git --version</span><br><span class="comment"># You should see something like: git version 2.43.0</span></div>
+        <div class="callout note"><span class="callout-icon">📌</span>If you see an error, close the Command Prompt window and open a new one. Sometimes it needs a fresh start.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">3</div>
+      <div class="step-body">
+        <h3>Download Flutter SDK</h3>
+        <p>Go to <strong>flutter.dev/docs/get-started/install</strong>. Click "Windows". Download the zip file (it's about 1GB). When it finishes, go to your C: drive. Create a folder called <code>src</code> inside C:. Unzip the Flutter folder into <code>C:\src\</code>. You should now have a folder at <code>C:\src\flutter\</code>.</p>
+        <div class="callout warn"><span class="callout-icon">⚠️</span>Do NOT put Flutter in your Program Files folder or your Desktop. Put it directly in <code>C:\src\</code> — Flutter does not like spaces in the folder path.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">4</div>
+      <div class="step-body">
+        <h3>Add Flutter to your PATH (so your computer can find it)</h3>
+        <p>Right now your computer doesn't know Flutter exists. You need to introduce them. Search "environment variables" in Windows search. Click "Edit the system environment variables". Click "Environment Variables" at the bottom. Under "User variables", click on "Path", then click "Edit". Click "New" and type: <code>C:\src\flutter\bin</code>. Click OK on all windows. Close everything and reopen Command Prompt. Test it:</p>
+        <div class="code-block"><span class="cmd">flutter --version</span><br><span class="comment"># Should show: Flutter 3.x.x • channel stable</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">5</div>
+      <div class="step-body">
+        <h3>Install Android Studio</h3>
+        <p>Go to <strong>developer.android.com/studio</strong>. Download and install it (it's about 1GB). During setup, it will ask you to install an "Android Virtual Device" — say YES. This creates a fake Android phone on your computer. After installing, open Android Studio, go to the top menu: <strong>Tools → SDK Manager</strong>. Make sure "Android 14" is checked and installed.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">6</div>
+      <div class="step-body">
+        <h3>Run Flutter Doctor — the health check</h3>
+        <p>Flutter has a built-in tool that checks if everything is set up right. Open Command Prompt and run:</p>
+        <div class="code-block"><span class="cmd">flutter doctor</span></div>
+        <p>It will show a list with green checkmarks ✓ and red X marks ✗. Your goal is to get all green checkmarks. The most important ones are: Flutter ✓, Android toolchain ✓, and VS Code ✓. If you see an X, it will tell you exactly how to fix it.</p>
+        <div class="callout warn"><span class="callout-icon">⚠️</span>You may see: "cmdline-tools component is missing". Fix this by going to Android Studio → Tools → SDK Manager → SDK Tools tab → check "Android SDK Command-line Tools" and click Apply.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">7</div>
+      <div class="step-body">
+        <h3>Install VS Code Extensions for Flutter</h3>
+        <p>Open VS Code. On the left side, click the four-squares icon (Extensions). Search for <strong>"Flutter"</strong> and install the Flutter extension by Dart Code. It will also automatically install the Dart extension. These give VS Code superpowers for Flutter — coloring your code, catching errors, and running your app.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">8</div>
+      <div class="step-body">
+        <h3>Create your first Flutter project — the moment of truth</h3>
+        <p>Open VS Code. Press <code>Ctrl + Shift + P</code>. Type "Flutter: New Project" and press Enter. Select "Application". Choose a folder to save it in. Name your project <code>my_first_app</code> (lowercase, underscores, no spaces). Wait about 30 seconds for it to set up. Then press <code>F5</code> to run it. A fake phone should appear on your screen with a button-counter app — that's Flutter's default hello world!</p>
+        <div class="callout tip"><span class="callout-icon">🎉</span>If you see the fake phone with a counter app — congratulations. Your environment is working. You are ready to learn.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAC SETUP -->
+  <div class="section-label">Step-by-step installation — Mac (shorter — Mac is easier for Flutter)</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num teal">1</div>
+      <div class="step-body">
+        <h3>Install Homebrew first (Mac's app installer)</h3>
+        <p>Open Terminal (search it in Spotlight with Cmd+Space). Paste this and press Enter:</p>
+        <div class="code-block"><span class="cmd">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</span></div>
+        <p>Homebrew is like a magic installer for Mac. It takes 5–10 minutes. After it finishes, you can install almost anything with one line of code.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num teal">2</div>
+      <div class="step-body">
+        <h3>Install Flutter, Git, and VS Code via Homebrew</h3>
+        <div class="code-block">
+          <span class="cmd">brew install flutter git</span><br>
+          <span class="cmd">brew install --cask visual-studio-code android-studio</span>
+        </div>
+        <p>These four commands install everything you need. Let each one finish before running the next.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num teal">3</div>
+      <div class="step-body">
+        <h3>Install Xcode (for iPhone simulator)</h3>
+        <p>Open the App Store on your Mac. Search "Xcode". Download it (it's big — about 8GB — so do this overnight). After installing, open Terminal and run:</p>
+        <div class="code-block"><span class="cmd">sudo xcode-select --install</span><br><span class="cmd">sudo xcodebuild -license accept</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num teal">4</div>
+      <div class="step-body">
+        <h3>Run Flutter Doctor and fix any issues</h3>
+        <div class="code-block"><span class="cmd">flutter doctor</span></div>
+        <p>Same as Windows — get all green checkmarks. Then install the Flutter extension in VS Code and create your first project just like in Step 8 above. On Mac, press <code>Fn+F5</code> instead of F5.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone">
+    <h3>Phase 0 Complete ✓</h3>
+    <p>Your computer is now a mobile app development machine. You can run fake Android phones on your screen and see your code come to life in real time. This is what professional developers at top tech companies worldwide use every single day.</p>
+  </div>
+
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PHASE 1: FOUNDATION -->
+<!-- ============================================================ -->
+<div class="phase" id="phase-1">
+<div class="container">
+  <div class="phase-header">
+    <div class="phase-num">01</div>
+    <h2 class="phase-title">Learn the <span>Language First</span></h2>
+    <p class="phase-desc">Before building apps, you need to learn Dart — the language Flutter uses. Think of Dart like learning grammar before writing essays. It takes 2–4 weeks but makes everything else much easier.</p>
+    <span class="phase-timeline">Weeks 2–5 · 1–2 hours daily</span>
+  </div>
+
+  <div class="section-label">What is Dart and why does it matter?</div>
+  <div class="callout note"><span class="callout-icon">📖</span>Dart is the language you write instructions in. Flutter reads your Dart code and turns it into an app. Dart is simpler than most languages — Google designed it to be beginner-friendly. If you've never coded before, Dart is a good first language.</div>
+
+  <div class="section-label">Week-by-week curriculum</div>
+  <div class="curriculum">
+    <div class="week-row">
+      <div class="week-label">Week 2</div>
+      <div class="week-topic"><strong>Variables, numbers, and text</strong><span>Learn how to store information in your code. Like boxes that hold data.</span></div>
+      <div class="week-outcome">Dart basics</div>
+    </div>
+    <div class="week-row">
+      <div class="week-label">Week 3</div>
+      <div class="week-topic"><strong>If/else, loops, and functions</strong><span>Make your code make decisions and repeat actions automatically.</span></div>
+      <div class="week-outcome">Logic</div>
+    </div>
+    <div class="week-row">
+      <div class="week-label">Week 4</div>
+      <div class="week-topic"><strong>Lists, maps, and classes</strong><span>How to organize and group related data — the foundation of all real apps.</span></div>
+      <div class="week-outcome">Data structures</div>
+    </div>
+    <div class="week-row">
+      <div class="week-label">Week 5</div>
+      <div class="week-topic"><strong>Async/await and Future</strong><span>How to fetch data from the internet without freezing your app. Very important.</span></div>
+      <div class="week-outcome">Async Dart</div>
+    </div>
+  </div>
+
+  <div class="section-label">Key Dart concepts explained simply</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">A</div>
+      <div class="step-body">
+        <h3>Variables — storing information</h3>
+        <p>A variable is like a labeled box. You put something in the box and give it a name so you can find it later.</p>
+        <div class="code-block">
+<span class="comment">// Storing a name and age</span><br>
+<span class="highlight">String</span> myName = <span style="color:#7ec8a4">'Somto'</span>;<br>
+<span class="highlight">int</span> myAge = <span style="color:#e8a87c">30</span>;<br>
+<span class="highlight">bool</span> isLearning = <span style="color:#e8a87c">true</span>;<br><br>
+<span class="comment">// Print them out</span><br>
+<span class="cmd">print</span>(<span style="color:#7ec8a4">'Hello, my name is $myName'</span>);
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">B</div>
+      <div class="step-body">
+        <h3>Functions — reusable instructions</h3>
+        <p>A function is like a recipe. You write it once, give it a name, and then call it whenever you need it.</p>
+        <div class="code-block">
+<span class="comment">// A function that greets someone</span><br>
+<span class="highlight">String</span> <span class="cmd">greet</span>(<span class="highlight">String</span> name) {<br>
+&nbsp;&nbsp;return <span style="color:#7ec8a4">'Welcome to Flutter, $name!'</span>;<br>
+}<br><br>
+<span class="comment">// Using the function</span><br>
+<span class="cmd">print</span>(greet(<span style="color:#7ec8a4">'Somto'</span>)); <span class="comment">// Welcome to Flutter, Somto!</span>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">C</div>
+      <div class="step-body">
+        <h3>Classes — blueprints for objects</h3>
+        <p>A class is like a blueprint. If you're building houses, the blueprint describes what every house looks like. Then you use the blueprint to create actual houses.</p>
+        <div class="code-block">
+<span class="comment">// Blueprint for a Product in a shopping app</span><br>
+<span class="highlight">class</span> Product {<br>
+&nbsp;&nbsp;<span class="highlight">String</span> name;<br>
+&nbsp;&nbsp;<span class="highlight">double</span> price;<br>
+&nbsp;&nbsp;<span class="highlight">bool</span> inStock;<br><br>
+&nbsp;&nbsp;Product({<span class="highlight">required</span> this.name, <span class="highlight">required</span> this.price, this.inStock = true});<br>
+}<br><br>
+<span class="comment">// Creating an actual product from the blueprint</span><br>
+<span class="highlight">var</span> shoes = Product(name: <span style="color:#7ec8a4">'Nike Air'</span>, price: 149.99);
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">D</div>
+      <div class="step-body">
+        <h3>Async/Await — getting data from the internet</h3>
+        <p>When your app needs to get data from the internet (like weather, prices, or a user's profile), it takes time. async/await tells your app: "Wait for this to finish before moving on."</p>
+        <div class="code-block">
+<span class="comment">// Fetching something from the internet</span><br>
+<span class="highlight">Future</span>&lt;<span class="highlight">String</span>&gt; <span class="cmd">getWeather</span>() <span class="highlight">async</span> {<br>
+&nbsp;&nbsp;<span class="highlight">var</span> data = <span class="highlight">await</span> fetchFromInternet(); <span class="comment">// wait for this</span><br>
+&nbsp;&nbsp;return data;<br>
+}
+        </div>
+        <div class="callout tip"><span class="callout-icon">💡</span>Think of async like ordering food at a restaurant. You order (make a request), and while you wait (await), you don't just stand frozen — your app keeps working. When the food arrives, you eat it (use the data).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Best free resources for learning Dart</div>
+  <div class="resource-list">
+    <div class="resource-item">
+      <span class="resource-type r-docs">Docs</span>
+      <div class="resource-info">
+        <a href="https://dart.dev/tutorials" target="_blank">dart.dev/tutorials</a>
+        <p>The official Dart website has free beginner tutorials. Start with "Language Tour". This should be your first stop.</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <span class="resource-type r-video">Video</span>
+      <div class="resource-info">
+        <a href="https://www.youtube.com/watch?v=F3JuuYuOUK4" target="_blank">Angela Yu's Dart Course (YouTube, 6hrs, Free)</a>
+        <p>Very beginner-friendly. Angela explains each concept clearly with examples. Watch at 1.25x speed.</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <span class="resource-type r-course">Practice</span>
+      <div class="resource-info">
+        <a href="https://dartpad.dev" target="_blank">DartPad.dev</a>
+        <p>Practice Dart in your browser — no install needed. Write code and see results instantly. Use this every day during Weeks 2–5.</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <span class="resource-type r-video">Video</span>
+      <div class="resource-info">
+        <a href="https://www.youtube.com/playlist?list=PLlvRDpXh1Se5LTJZDrUF9h1_1AT4Raxjd" target="_blank">Net Ninja — Complete Dart Playlist (YouTube)</a>
+        <p>Short videos (10–20 min each) covering each Dart topic one by one. Great if you learn better from shorter videos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone">
+    <h3>Phase 1 Complete ✓</h3>
+    <p>You can now write Dart code. You understand variables, functions, classes, and async operations. You're ready to start building actual Flutter apps. This is where things get exciting.</p>
+  </div>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PHASE 2: FLUTTER BASICS -->
+<!-- ============================================================ -->
+<div class="phase" id="phase-2">
+<div class="container">
+  <div class="phase-header">
+    <div class="phase-num">02</div>
+    <h2 class="phase-title">Flutter <span>Basics</span></h2>
+    <p class="phase-desc">Now you start building real screens. Flutter works like LEGO — you combine small pieces called "widgets" to build entire app screens. This phase is the core of everything.</p>
+    <span class="phase-timeline">Weeks 6–14 · 2 hours daily</span>
+  </div>
+
+  <div class="section-label">How Flutter thinks (the big idea)</div>
+  <div class="callout note"><span class="callout-icon">🧩</span>In Flutter, everything is a widget. A button is a widget. Text is a widget. An image is a widget. Even the whole screen is a widget. You build apps by nesting widgets inside each other — like Russian dolls or a family tree.</div>
+
+  <div class="section-label">Week-by-week curriculum</div>
+  <div class="curriculum">
+    <div class="week-row">
+      <div class="week-label">Week 6</div>
+      <div class="week-topic"><strong>Your first Flutter screen</strong><span>Text, buttons, images, icons, colors. Making something appear on screen.</span></div>
+      <div class="week-outcome">UI basics</div>
+    </div>
+    <div class="week-row">
+      <div class="week-label">Week 7</div>
+      <div class="week-topic"><strong>Layouts — arranging things on screen</strong><span>Row, Column, Stack, Container. Putting widgets side by side or on top of each other.</span></div>
+      <div class="week-outcome">Layouts</div>
+    </div>
+    <div class="week-row">
+      <div class="week-label">Week 8</div>
+      <div class="week-topic"><strong>State — making your app react</strong><span>setState, StatefulWidget. Making buttons DO something and screens update.</span></div>
+      <div class="week-outcome">Interactivity</div>
+    </div>
+    <div class="week-row">
+      <div class="week-label">Week 9</div>
+      <div class="week-topic"><strong>Navigation — moving between screens</strong><span>Navigator, routes, passing data between screens. Multi-screen apps.</span></div>
+      <div class="week-outcome">Multi-screen</div>
+    </div>
+    <div class="week-row">
+      <div class="week-label">Week 10</div>
+      <div class="week-topic"><strong>Lists and scrolling</strong><span>ListView, GridView, ListTile. Displaying lots of data that users can scroll through.</span></div>
+      <div class="week-outcome">Data display</div>
+    </div>
+    <div class="week-row">
+      <div class="week-label">Week 11–12</div>
+      <div class="week-topic"><strong>State management with Provider or Riverpod</strong><span>Managing data across multiple screens. The professional way to handle app state.</span></div>
+      <div class="week-outcome">State mgmt</div>
+    </div>
+    <div class="week-row">
+      <div class="week-label">Week 13–14</div>
+      <div class="week-topic"><strong>HTTP requests and APIs</strong><span>Fetching data from the internet. Showing weather, news, prices from real web services.</span></div>
+      <div class="week-outcome">Networking</div>
+    </div>
+  </div>
+
+  <div class="section-label">The most important widgets to learn</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Scaffold — the skeleton of every screen</h3>
+        <p>Every Flutter screen starts with a Scaffold. It gives you an app bar at the top, a body in the middle, and a floating button. Think of it as the blank page you design on.</p>
+        <div class="code-block">
+Scaffold(<br>
+&nbsp;&nbsp;appBar: AppBar(title: Text(<span style="color:#7ec8a4">'My App'</span>)),<br>
+&nbsp;&nbsp;body: Center(child: Text(<span style="color:#7ec8a4">'Hello World'</span>)),<br>
+&nbsp;&nbsp;floatingActionButton: FloatingActionButton(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;onPressed: () {},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;child: Icon(Icons.add),<br>
+&nbsp;&nbsp;),<br>
+)
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Row and Column — arranging widgets</h3>
+        <p>Row lines things up left to right. Column stacks them top to bottom. These two are used in literally every app you will ever build.</p>
+        <div class="code-block">
+<span class="comment">// Three buttons side by side</span><br>
+Row(<br>
+&nbsp;&nbsp;children: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ElevatedButton(onPressed: () {}, child: Text(<span style="color:#7ec8a4">'One'</span>)),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ElevatedButton(onPressed: () {}, child: Text(<span style="color:#7ec8a4">'Two'</span>)),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ElevatedButton(onPressed: () {}, child: Text(<span style="color:#7ec8a4">'Three'</span>)),<br>
+&nbsp;&nbsp;],<br>
+)
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>StatefulWidget — making things change</h3>
+        <p>A StatelessWidget is like a painting — it never changes. A StatefulWidget is like a chalkboard — you can erase and rewrite it. You need StatefulWidget whenever something on screen changes based on what the user does.</p>
+        <div class="code-block">
+<span class="highlight">class</span> Counter <span class="highlight">extends</span> StatefulWidget {<br>
+&nbsp;&nbsp;@override<br>
+&nbsp;&nbsp;_CounterState createState() => _CounterState();<br>
+}<br><br>
+<span class="highlight">class</span> _CounterState <span class="highlight">extends</span> State&lt;Counter&gt; {<br>
+&nbsp;&nbsp;<span class="highlight">int</span> count = <span style="color:#e8a87c">0</span>;<br><br>
+&nbsp;&nbsp;@override<br>
+&nbsp;&nbsp;Widget build(BuildContext context) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return ElevatedButton(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;onPressed: () => setState(() => count++),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;child: Text(<span style="color:#7ec8a4">'Count: $count'</span>),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;);<br>
+&nbsp;&nbsp;}<br>
+}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Best resources for Flutter basics</div>
+  <div class="resource-list">
+    <div class="resource-item">
+      <span class="resource-type r-docs">Docs</span>
+      <div class="resource-info">
+        <a href="https://docs.flutter.dev/get-started/codelab" target="_blank">Official Flutter Codelab (flutter.dev)</a>
+        <p>Google's own free step-by-step tutorials. Start with "Write your first Flutter app". Very beginner-friendly.</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <span class="resource-type r-course">Course</span>
+      <div class="resource-info">
+        <a href="https://www.udemy.com/course/flutter-bootcamp-with-dart/" target="_blank">Angela Yu — Flutter Bootcamp (Udemy, ~$15 on sale)</a>
+        <p>The most popular Flutter course for beginners. 28 hours of video. Very clear explanations. Wait for Udemy sales — never pay full price. This is the single best investment in your learning.</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <span class="resource-type r-video">Video</span>
+      <div class="resource-info">
+        <a href="https://www.youtube.com/@FlutterMapp" target="_blank">Flutter Mapp (YouTube)</a>
+        <p>Free YouTube channel. Great for learning specific Flutter widgets and features one by one.</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <span class="resource-type r-docs">Docs</span>
+      <div class="resource-info">
+        <a href="https://pub.dev" target="_blank">pub.dev — Flutter package library</a>
+        <p>This is where you find free code packages that add features to your app (like maps, payments, camera access). Bookmark this now.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone">
+    <h3>Phase 2 Complete ✓</h3>
+    <p>You can now build multi-screen Flutter apps with real UI, navigation, user interaction, and live data from the internet. You're not a beginner anymore. You're an intermediate Flutter developer.</p>
+  </div>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PHASE 3: REAL APPS -->
+<!-- ============================================================ -->
+<div class="phase" id="phase-3">
+<div class="container">
+  <div class="phase-header">
+    <div class="phase-num">03</div>
+    <h2 class="phase-title">Build <span>Real Apps</span></h2>
+    <p class="phase-desc">This is where you go from student to developer. You build 3 real, complete apps that go on your GitHub and — eventually — the App Store and Play Store. These apps are your job application.</p>
+    <span class="phase-timeline">Weeks 15–26 · 3+ hours daily</span>
+  </div>
+
+  <div class="section-label">Add Firebase (your app's back-office)</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num gold">1</div>
+      <div class="step-body">
+        <h3>Create a Firebase project</h3>
+        <p>Go to <strong>firebase.google.com</strong>. Sign in with Google. Click "Add project". Give it a name. Follow the setup wizard. Firebase gives you a free "Spark" plan with enough storage for all your learning projects.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num gold">2</div>
+      <div class="step-body">
+        <h3>Connect Firebase to your Flutter app</h3>
+        <p>Open Command Prompt/Terminal and install the Firebase tool:</p>
+        <div class="code-block">
+<span class="cmd">dart pub global activate flutterfire_cli</span><br>
+<span class="cmd">flutterfire configure</span>
+        </div>
+        <p>This connects your Flutter app to your Firebase project automatically. It creates a config file that holds the connection details.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num gold">3</div>
+      <div class="step-body">
+        <h3>Add Firebase packages to your project</h3>
+        <p>In VS Code, open the terminal (Ctrl+`) and run:</p>
+        <div class="code-block">
+<span class="cmd">flutter pub add firebase_core</span><br>
+<span class="cmd">flutter pub add firebase_auth</span><br>
+<span class="cmd">flutter pub add cloud_firestore</span><br>
+<span class="cmd">flutter pub add firebase_storage</span>
+        </div>
+        <p>These packages give your app user login, a database, and file storage — everything a real app needs.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Your 3 portfolio projects</div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-name">App 1 — Weather App</div>
+      <div class="project-level lvl-1">Beginner</div>
+    </div>
+    <div class="project-body">
+      <strong>What it does:</strong>
+      User types a city name, the app fetches real weather data from the internet and shows temperature, conditions (sunny/cloudy/rainy), and a 5-day forecast.
+      <br><br>
+      <strong>What you'll learn building it:</strong>
+      Fetching data from an API (OpenWeatherMap — free), parsing JSON data (the format the internet uses to send data), displaying dynamic content, loading states (showing a spinner while data loads), error handling (what to show if the internet fails).
+      <br><br>
+      <strong>API to use:</strong> <a href="https://openweathermap.org/api" style="color:var(--blue);">openweathermap.org/api</a> — free tier, 1 million calls/month
+      <div class="project-skills">
+        <span class="skill-tag">HTTP requests</span>
+        <span class="skill-tag">JSON parsing</span>
+        <span class="skill-tag">State management</span>
+        <span class="skill-tag">Error handling</span>
+        <span class="skill-tag">UI design</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-name">App 2 — Expense Tracker</div>
+      <div class="project-level lvl-2">Intermediate</div>
+    </div>
+    <div class="project-body">
+      <strong>What it does:</strong>
+      User can create an account, log in, add daily expenses with categories (food, transport, rent), see totals, and view charts of their spending over time. Data saves to Firebase so it works across devices.
+      <br><br>
+      <strong>What you'll learn building it:</strong>
+      Firebase Authentication (user login/signup), Cloud Firestore (saving data to the cloud), real-time data updates (screen refreshes automatically when data changes), charts using the fl_chart package, CRUD operations (Create, Read, Update, Delete — the backbone of all apps).
+      <br><br>
+      <strong>Why this project matters:</strong> Fintech is one of the biggest hiring sectors for Flutter developers globally. An expense tracker shows you understand money apps — a huge advantage in interviews.
+      <div class="project-skills">
+        <span class="skill-tag">Firebase Auth</span>
+        <span class="skill-tag">Firestore</span>
+        <span class="skill-tag">CRUD</span>
+        <span class="skill-tag">Charts</span>
+        <span class="skill-tag">Real-time data</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-name">App 3 — Your Own Idea (Capstone)</div>
+      <div class="project-level lvl-3">Advanced</div>
+    </div>
+    <div class="project-body">
+      <strong>What it does:</strong>
+      Pick a problem you care about and build an app that solves it. It must have: user login, a real database, at least 5 screens, and it must actually be published on the Google Play Store (free to publish) and ideally the Apple App Store ($99/year).
+      <br><br>
+      <strong>Ideas to consider:</strong> A local marketplace app for buying and selling secondhand items. A tutoring session booking app. A prayer or devotional journal app. A language learning app. A community event organizer. A habit tracker with streaks and reminders.
+      <br><br>
+      <strong>Why this is the most important:</strong> This is what you show in interviews. Every employer will ask "show me something you built." A real, published app with your name on it beats 10 certificates.
+      <div class="project-skills">
+        <span class="skill-tag">Full stack</span>
+        <span class="skill-tag">Published on stores</span>
+        <span class="skill-tag">Your own idea</span>
+        <span class="skill-tag">Problem solving</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Publishing your app — step by step</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">P1</div>
+      <div class="step-body">
+        <h3>Create a Google Play Developer account</h3>
+        <p>Go to <strong>play.google.com/apps/publish</strong>. Pay the one-time $25 USD registration fee. Fill in your details. This account lets you publish unlimited apps to the Play Store forever.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">P2</div>
+      <div class="step-body">
+        <h3>Build a release version of your app</h3>
+        <div class="code-block">
+<span class="comment"># Build the app for Android release</span><br>
+<span class="cmd">flutter build appbundle --release</span><br><br>
+<span class="comment"># This creates a file at:</span><br>
+<span class="comment"># build/app/outputs/bundle/release/app-release.aab</span>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">P3</div>
+      <div class="step-body">
+        <h3>Upload to Play Store</h3>
+        <p>In your Google Play Console, click "Create app". Fill in your app name, description, and category. Upload screenshots (take them from your emulator). Upload the .aab file you built. Submit for review. Google reviews in 1–7 days. When approved, your app is live worldwide.</p>
+        <div class="callout tip"><span class="callout-icon">🎯</span>A published app is your most powerful portfolio item. The Play Store link on your resume/GitHub tells every employer: this person finishes what they start.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone">
+    <h3>Phase 3 Complete ✓</h3>
+    <p>You have 3 real apps on GitHub and at least 1 published on the Play Store. You have a Firebase-powered backend. You've done CRUD operations, user authentication, API calls, and real-time data. You are now a junior Flutter developer by any professional standard.</p>
+  </div>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PHASE 4: GO PRO -->
+<!-- ============================================================ -->
+<div class="phase" id="phase-4">
+<div class="container">
+  <div class="phase-header">
+    <div class="phase-num">04</div>
+    <h2 class="phase-title">Go <span>Professional</span></h2>
+    <p class="phase-desc">The difference between a junior and mid-level developer is these skills. This is what gets you AU$120k+ instead of AU$85k. Your colleague can help you most in this phase.</p>
+    <span class="phase-timeline">Weeks 27–40 · 2–3 hours daily</span>
+  </div>
+
+  <div class="section-label">Pro skills to add</div>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num accent">1</div>
+      <div class="step-body">
+        <h3>Advanced state management — Riverpod</h3>
+        <p>Riverpod is the modern way to manage data across your whole app. When you have 10+ screens sharing data, you need Riverpod to keep everything organized and in sync. Most professional Flutter teams use Riverpod or Bloc. Learn Riverpod first — it's simpler.</p>
+        <div class="callout note"><span class="callout-icon">📌</span>Resource: <strong>riverpod.dev</strong> — official docs. Also: "Riverpod 2.0 Full Course" by Andrea Bizzotto on YouTube (free).</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">2</div>
+      <div class="step-body">
+        <h3>Clean Architecture</h3>
+        <p>Clean Architecture is a way of organizing your code into layers (like a cake). The idea: your business logic and your UI should be completely separate. This makes your code easier to test, easier to change, and easier for other developers to understand. Big companies require this.</p>
+        <ul style="font-size:14px; color:var(--muted); margin: 10px 0 0 20px; line-height:2;">
+          <li><strong>Presentation layer</strong> — your Flutter widgets and screens</li>
+          <li><strong>Domain layer</strong> — the rules of your app (what can a user do?)</li>
+          <li><strong>Data layer</strong> — where data comes from (Firebase, API, local storage)</li>
+        </ul>
+        <div class="callout note"><span class="callout-icon">📌</span>Resource: "Flutter Clean Architecture" course by Reso Coder on YouTube (free, 20-part series).</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">3</div>
+      <div class="step-body">
+        <h3>Testing your code</h3>
+        <p>In professional teams, you must write tests — code that checks if your other code works correctly. Employers ask about testing in almost every interview. There are 3 types:</p>
+        <div class="code-block">
+<span class="comment">// Unit test — testing a single function</span><br>
+<span class="cmd">test</span>(<span style="color:#7ec8a4">'price with discount is correct'</span>, () {<br>
+&nbsp;&nbsp;expect(applyDiscount(<span style="color:#e8a87c">100</span>, <span style="color:#e8a87c">20</span>), equals(<span style="color:#e8a87c">80</span>));<br>
+});
+        </div>
+        <p style="margin-top:10px">Widget tests (testing one screen), and Integration tests (testing the whole app). Start with unit tests — they're the simplest.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">4</div>
+      <div class="step-body">
+        <h3>Git workflow for teams</h3>
+        <p>Working alone, you just commit and push. In a team, you use branches. A branch is like a parallel version of your code where you try something new without breaking the main code. The professional workflow is:</p>
+        <div class="code-block">
+<span class="comment"># Create a new branch for a new feature</span><br>
+<span class="cmd">git checkout -b feature/add-payment-screen</span><br><br>
+<span class="comment"># Code, test, commit your changes</span><br>
+<span class="cmd">git add .</span><br>
+<span class="cmd">git commit -m "Add Stripe payment integration"</span><br><br>
+<span class="comment"># Push to GitHub and open a Pull Request</span><br>
+<span class="cmd">git push origin feature/add-payment-screen</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">5</div>
+      <div class="step-body">
+        <h3>Use AI tools to code faster</h3>
+        <p>Professional developers everywhere use AI coding tools every day. Learning to use them well makes you 2–3x more productive — which makes you more valuable, not less. The key is knowing when to trust AI and when to check its work.</p>
+        <ul style="font-size:14px; color:var(--muted); margin: 10px 0 0 20px; line-height:2.2;">
+          <li><strong>GitHub Copilot</strong> ($10/month) — autocompletes code as you type in VS Code</li>
+          <li><strong>Claude.ai</strong> (free tier available) — explain code, debug errors, generate boilerplate</li>
+          <li><strong>Cursor</strong> (free tier) — a VS Code-like editor with AI built in deeply</li>
+        </ul>
+        <div class="callout warn"><span class="callout-icon">⚠️</span>Never copy AI code you don't understand. AI makes mistakes. Your job is to understand the code well enough to know when the AI is wrong. Understanding beats pasting.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="milestone">
+    <h3>Phase 4 Complete ✓</h3>
+    <p>You now code like a professional. You use proper architecture, you write tests, you use Git branches, and you leverage AI tools responsibly. Any employer looking at your code would see someone who has clearly worked in or studied professional environments.</p>
+  </div>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PHASE 5: GET HIRED -->
+<!-- ============================================================ -->
+<div class="phase" id="phase-5">
+<div class="container">
+  <div class="phase-header">
+    <div class="phase-num">05</div>
+    <h2 class="phase-title">Get <span>Hired</span></h2>
+    <p class="phase-desc">This is what all the work was for. Landing a Flutter developer job is achievable — but you have to position yourself correctly. Here's how.</p>
+    <span class="phase-timeline">Month 12 onwards · Ongoing</span>
+  </div>
+
+  <div class="section-label">Build your portfolio</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Your GitHub profile is your resume</h3>
+        <p>Every project should have: a professional README with screenshots, a clear description of what the app does and how you built it, installation instructions, and live demo links. Employers will Google your name and find your GitHub. Make it look professional.</p>
+        <div class="callout tip"><span class="callout-icon">💡</span>Pin your 3 best projects to the top of your GitHub profile. Add a profile README that introduces you and links to your projects. Set your profile photo to a professional headshot.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>LinkedIn — set it up correctly</h3>
+        <p>Tech companies worldwide are active on LinkedIn. Set your headline to: <em>"Flutter Developer | Mobile App Development | Open to Opportunities"</em>. Add all your projects in the "Projects" section with Play Store links. Connect with Flutter developers and recruiters in your target country.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Where to apply</h3>
+        <ul style="font-size:14px; color:var(--muted); margin: 10px 0 0 20px; line-height:2.5;">
+          <li><strong>LinkedIn Jobs</strong> — filter by your target country and "Flutter Developer" or "Mobile Developer"</li>
+          <li><strong>Indeed.com</strong> — the largest global job board. Available in almost every country</li>
+          <li><strong>Glassdoor.com</strong> — includes salary data for each role so you know what to negotiate</li>
+          <li><strong>Remote.co / We Work Remotely</strong> — fully remote Flutter jobs you can do from anywhere</li>
+          <li><strong>AngelList / Wellfound</strong> — startup jobs, often more open to international candidates</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Migration pathways using your tech skills</div>
+  <div class="callout note"><span class="callout-icon">🌍</span>Flutter developers are in demand globally. Whether you're targeting jobs locally or planning to work abroad, your skills are transferable across borders. Research the job market and visa requirements for your target country early — many countries have specific tech worker pathways that favour software developers.</div>
+
+  <div class="section-label">What to say in interviews</div>
+  <div class="checklist">
+    <li>Explain a technical problem you had in one of your apps and how you solved it</li>
+    <li>Walk through your app's architecture — why you chose Riverpod, why you organized files that way</li>
+    <li>Talk about the trade-offs: "I chose Flutter over React Native because..."</li>
+    <li>Explain how you use AI tools in your workflow and how you verify the output</li>
+    <li>Show them your GitHub — be ready to walk through your code live</li>
+    <li>Ask about their deployment process, their state management approach, their code review culture</li>
+  </div>
+
+  <div class="section-label">Realistic salary expectations by experience</div>
+  <div style="overflow-x:auto; margin-bottom:32px;">
+    <table style="width:100%; font-size:14px; border-collapse:collapse;">
+      <tr style="background:var(--ink); color:var(--paper);">
+        <th style="text-align:left; padding:12px 16px; font-weight:600;">Experience</th>
+        <th style="padding:12px 16px; font-weight:600;">AU$ Salary</th>
+        <th style="padding:12px 16px; font-weight:600;">What you need</th>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border); background:var(--paper);">
+        <td style="padding:12px 16px; font-weight:500;">Entry level (0–2 yrs)</td>
+        <td style="padding:12px 16px; text-align:center; color:var(--teal); font-weight:600;">Entry-level pay in your market</td>
+        <td style="padding:12px 16px; color:var(--muted);">3 portfolio apps, GitHub, basic Flutter/Firebase</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border); background:var(--paper2);">
+        <td style="padding:12px 16px; font-weight:500;">Junior (1–3 yrs)</td>
+        <td style="padding:12px 16px; text-align:center; color:var(--teal); font-weight:600;">~40% above entry level</td>
+        <td style="padding:12px 16px; color:var(--muted);">Published apps, Riverpod/Bloc, Clean Architecture</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border); background:var(--paper);">
+        <td style="padding:12px 16px; font-weight:500;">Mid-level (3–5 yrs)</td>
+        <td style="padding:12px 16px; text-align:center; color:var(--gold); font-weight:600;">~80% above entry level</td>
+        <td style="padding:12px 16px; color:var(--muted);">Testing, team collaboration, CI/CD, architecture decisions</td>
+      </tr>
+      <tr style="background:var(--paper2);">
+        <td style="padding:12px 16px; font-weight:500;">Senior (5+ yrs)</td>
+        <td style="padding:12px 16px; text-align:center; color:var(--accent); font-weight:600;">2x–3x entry level</td>
+        <td style="padding:12px 16px; color:var(--muted);">Technical leadership, mentoring, system design</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="milestone">
+    <h3>You're ready.</h3>
+    <p>12–18 months from now, you'll have 3 shipped apps, professional-grade code on GitHub, and the skills to compete for high-paying Flutter developer roles anywhere in the world. That is not a dream — it's a plan with steps. Now go execute it.</p>
+  </div>
+
+</div>
+</div>
+
+<div class="page-end">
+  <div class="container">
+    Flutter Developer Roadmap · Zero to Job-Ready<br>
+    Start date: Today. End date: Your first offer letter.
+  </div>
+</div>
+
+<script>
+  const phases = document.querySelectorAll('.phase');
+  const btns = document.querySelectorAll('.phase-btn');
+
+  function showPhase(n) {
+    phases.forEach((p, i) => p.classList.toggle('active', i === n));
+    btns.forEach((b, i) => b.classList.toggle('active', i === n));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
